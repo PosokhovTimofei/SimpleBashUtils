@@ -1,0 +1,23 @@
+#include <getopt.h>
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+
+#include "CatFlags.h"
+
+int main(int argc, char **argv) {
+  char flags[7] = "\0";
+  //структура для использьвания длинных флагов в гетоптлонге
+  // !!!!ПЕРЕНСТИ СТРУКУТУРУ ИЗ МЕЙНА!!!
+  struct option long_options[] = {{"number-nonblank", no_argument, NULL, 'b'},
+                                  {"number", no_argument, NULL, 'n'},
+                                  {"squeeze-blank", no_argument, NULL, 's'},
+                                  {NULL, 0, NULL, 0}};
+  //вытаскиваем флаги
+  pars_flags_cat(argc, argv, long_options, flags);
+  //цикл для считывания и вывода файла
+  for (int i = optind; i < argc; i++) {
+    print_file_cat(argv[i], flags);
+  }
+  return 0;
+}
